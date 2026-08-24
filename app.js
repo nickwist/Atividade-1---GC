@@ -34,9 +34,15 @@ modal.addEventListener("click", (event) => {
 taskForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const title = document.getElementById("taskTitle").value;
-    const description = document.getElementById("taskDescription").value;
+    const title = document.getElementById("taskTitle").value.trim();
+    const description = document.getElementById("taskDescription").value.trim();
     const priority = document.getElementById("taskPriority").value;
+
+    // Validação dos dados antes de salvar
+    if (!title || !description) {
+        alert("Preencha o título e a descrição da tarefa.");
+        return;
+    }
 
     const priorityNames = {
         high: "Alta",
