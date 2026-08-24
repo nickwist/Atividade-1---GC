@@ -64,3 +64,34 @@ taskForm.addEventListener("submit", (event) => {
 });
 
 updateCounters();   
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+
+filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        const selectedPriority = button.dataset.priority;
+
+        filterButtons.forEach((btn) => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        const tasks = document.querySelectorAll(".task");
+
+        tasks.forEach((task) => {
+            const priority = task.querySelector(".priority");
+
+            if (selectedPriority === "all") {
+                task.style.display = "block";
+                return;
+            }
+
+            if (priority && priority.classList.contains(selectedPriority)) {
+                task.style.display = "block";
+            } else {
+                task.style.display = "none";
+            }
+        });
+    });
+});
